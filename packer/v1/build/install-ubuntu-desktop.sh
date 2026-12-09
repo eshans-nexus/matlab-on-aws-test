@@ -231,7 +231,6 @@ sudo snap start amazon-ssm-agent
 
 # Refuse new SSH connections until the reboot, so the next connection reaches the restarted machine.
 sudo iptables -I INPUT -p tcp --dport 22 --syn -j REJECT --reject-with tcp-reset
-# Test only: reboot a minute later, so the script always ends before the shutdown.
-sudo shutdown -r +1
+sudo reboot
 # Also cut the open SSH connection, so Packer can't run the next build step on the old boot.
 sudo iptables -I INPUT -p tcp --dport 22 -j REJECT --reject-with tcp-reset
